@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciudad en Movimiento | En ruta</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Ciudad en Movimiento</div>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">En ruta</a></li>
+          <li><a href="accesible.html">Accesible</a></li>
+          <li><a href="alternativas.html">Alternativas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="card" aria-labelledby="saludo-titulo">
+      <h1 id="saludo-titulo">Hola, Luis. ¿A dónde vas?</h1>
+      <div class="form-row">
+        <div class="field-group">
+          <label for="destino-select">Destino frecuente o nuevo</label>
+          <select id="destino-select" name="destino">
+            <option value="Centro Histórico">Centro Histórico</option>
+            <option value="Universidad Nacional">Universidad Nacional</option>
+            <option value="Hospital Central">Hospital Central</option>
+            <option value="Estación Norte">Estación Norte</option>
+          </select>
+        </div>
+        <button type="button" id="btn-dictar" class="btn-secondary">Dictar destino</button>
+      </div>
+      <p id="estado-dictado" class="status-note" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="bloque-a-titulo">
+      <div class="ai-badge-group">
+        <span class="badge">Sugerido por IA</span>
+        <span class="badge badge-muted">Simulación, sin datos reales</span>
+      </div>
+      <h2 id="bloque-a-titulo">Tu mejor ruta ahora</h2>
+
+      <article class="route-highlight" id="tarjeta-ruta-principal">
+        <div class="route-header">
+          <strong id="ruta-nombre">Bus 12 + Metro L1</strong>
+          <span class="pill" id="ruta-salida">Sale en 4 min</span>
+        </div>
+        <p id="ruta-tiempos">Llega 6:45 pm · 1 transbordo · Tarifa: $1.50</p>
+
+        <div class="button-group">
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="detalle-tramos">
+            Ver detalle de tramos
+          </button>
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="explicacion-ia-ruta">
+            ¿Por qué esta ruta?
+          </button>
+        </div>
+
+        <div id="detalle-tramos" class="collapsible" hidden>
+          <ul>
+            <li>18:10 - Parada Av. Sol: Toma <strong>Bus 12</strong> (4 paradas).</li>
+            <li>18:25 - Estación Central: Transbordo a <strong>Metro L1</strong> (andén 2).</li>
+            <li>18:45 - Llegada a <span id="destino-texto">Centro Histórico</span>.</li>
+          </ul>
+        </div>
+
+        <div id="explicacion-ia-ruta" class="collapsible ai-box" hidden>
+          <p><strong>Explicación de IA:</strong> Evita el tráfico habitual de la Av. Principal y aprovecha la frecuencia alta del Metro L1 a esta hora.</p>
+          <div class="button-group">
+            <button type="button" class="btn-secondary btn-sm" id="btn-aceptar-ia-ruta">Aceptar sugerencia</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-descartar-ia-ruta">Descartar</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-deshacer-ia-ruta" hidden>Deshacer</button>
+          </div>
+          <p id="feedback-ia-ruta" class="status-note" aria-live="polite"></p>
+        </div>
+
+        <div class="primary-action-wrap">
+          <button type="button" id="btn-iniciar-ruta" class="btn-primary">Iniciar ruta</button>
+        </div>
+      </article>
+
+      <h3>Opciones manuales</h3>
+      <ul class="secondary-routes">
+        <li>
+          <span><strong>Solo Bus 45</strong> · Sale en 8 min · Llega 7:05 pm · Sin transbordos</span>
+          <button type="button" class="btn-secondary btn-sm btn-elegir-manual" data-ruta="Solo Bus 45">Elegir</button>
+        </li>
+        <li>
+          <span><strong>Metro L2 + Caminata</strong> · Sale en 2 min · Llega 6:52 pm · 1 transbordo</span>
+          <button type="button" class="btn-secondary btn-sm btn-elegir-manual" data-ruta="Metro L2 + Caminata">Elegir</button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card alert-card" aria-labelledby="bloque-b-titulo" id="bloque-alerta">
+      <div class="ai-badge-group">
+        <span class="badge">Sugerido por IA</span>
+        <span class="badge badge-muted">Simulación, sin datos reales</span>
+      </div>
+      <h2 id="bloque-b-titulo">Alerta en tu trayecto</h2>
+      <p id="texto-alerta">Corte vial en Av. Central genera un <strong>retraso de 10 min</strong> en Bus 12. Se sugiere desvío por Metro L2.</p>
+      
+      <button type="button" class="btn-link" aria-expanded="false" aria-controls="porque-alerta">
+        ¿Por qué?
+      </button>
+      <div id="porque-alerta" class="collapsible ai-box" hidden>
+        <p>Detectamos reportes ciudadanos y cierre municipal en Av. Central hace 5 minutos. El desvío mantiene tu hora de llegada.</p>
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn-secondary" id="btn-aceptar-alt">Aceptar alternativa</button>
+        <button type="button" class="btn-secondary" id="btn-modificar-ruta">Modificar</button>
+        <button type="button" class="btn-secondary" id="btn-mantener-ruta">Mantener mi ruta</button>
+        <button type="button" class="btn-secondary" id="btn-deshacer-alerta" hidden>Deshacer</button>
+      </div>
+      <p id="estado-alerta" class="status-note" aria-live="polite"></p>
+    </section>
+
+    <section class="card status-card" aria-labelledby="estado-reserva-titulo">
+      <h2 id="estado-reserva-titulo">Estado del viaje</h2>
+      <p>Estado: <strong id="estado-reserva-valor">Reserva confirmada</strong></p>
+      <p>Tarjeta Movilidad: <strong>Saldo $14.50</strong></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ciudad en Movimiento · Prototipo educativo accesible · Datos ficticios de simulación.</p>
+    </div>
+  </footer>
+</body>
+</html>
