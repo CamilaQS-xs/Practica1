@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciudad en Movimiento | Accesible</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Ciudad en Movimiento</div>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">En ruta</a></li>
+          <li><a href="accesible.html" aria-current="page">Accesible</a></li>
+          <li><a href="alternativas.html">Alternativas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="card a11y-toolbar" aria-label="Ajustes de accesibilidad">
+      <div class="button-group">
+        <button type="button" id="btn-font-dec" class="btn-secondary" aria-label="Disminuir tamaño de letra">A-</button>
+        <button type="button" id="btn-font-inc" class="btn-secondary" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" id="btn-contrast" class="btn-secondary" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="btn-read-aloud" class="btn-secondary">Leer en voz alta</button>
+      </div>
+      <p id="estado-a11y" class="status-note" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="paso1-titulo">
+      <h1 id="paso1-titulo">Paso 1 de 3: Planifica tu viaje</h1>
+      <form id="form-accesible" novalidate>
+        <div class="form-row">
+          <div class="field-group">
+            <label for="origen-acc">Estación o parada de origen</label>
+            <input type="text" id="origen-acc" name="origen" placeholder="Ej. Estación Central" required>
+          </div>
+          <div class="field-group">
+            <label for="destino-acc">Estación o parada de destino</label>
+            <input type="text" id="destino-acc" name="destino" placeholder="Ej. Parque Norte" required>
+          </div>
+        </div>
+
+        <fieldset class="filter-fieldset">
+          <legend>Filtros de accesibilidad obligatorios</legend>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filtro-sin-escaleras" value="sin-escaleras"> Sin escaleras
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filtro-ascensor" value="ascensor"> Con ascensor
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filtro-asientos" value="asientos"> Con asientos
+          </label>
+        </fieldset>
+
+        <p id="error-validacion-acc" class="error-msg" role="alert" hidden></p>
+
+        <h2>Estado de estaciones en tiempo real</h2>
+        <div class="table-responsive">
+          <table id="tabla-estaciones">
+            <thead>
+              <tr>
+                <th scope="col">Estación</th>
+                <th scope="col">Ascensor</th>
+                <th scope="col">Escalera</th>
+                <th scope="col">Asientos</th>
+                <th scope="col">Actualizado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-sin-escaleras="true" data-ascensor="true" data-asientos="true">
+                <td>Estación Central</td>
+                <td>Operativo</td>
+                <td>Rampa disponible</td>
+                <td>Disponibles</td>
+                <td>Hace 2 min</td>
+              </tr>
+              <tr data-sin-escaleras="false" data-ascensor="false" data-asientos="true">
+                <td>Plaza Sur</td>
+                <td>En mantenimiento</td>
+                <td>Solo escalera fija</td>
+                <td>Disponibles</td>
+                <td>Hace 5 min</td>
+              </tr>
+              <tr data-sin-escaleras="true" data-ascensor="true" data-asientos="false">
+                <td>Parque Norte</td>
+                <td>Operativo</td>
+                <td>Acceso a nivel</td>
+                <td>Sin asientos libres</td>
+                <td>Hace 1 min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice-box">
+          <p>
+            <strong>Aviso de desnivel:</strong> El andén 2 de Estación Central presenta una brecha de 8 cm.
+            <button type="button" class="btn-link" aria-expanded="false" aria-controls="glosario-desnivel">
+              ¿Qué significa?
+            </button>
+          </p>
+          <div id="glosario-desnivel" class="collapsible" hidden>
+            <p><strong>Glosario:</strong> «Desnivel o brecha» es el espacio horizontal o vertical entre el borde del andén y el piso del vagón. Puedes solicitar rampa portátil al personal de estación.</p>
+          </div>
+        </div>
+
+        <div class="ai-box-section">
+          <div class="ai-badge-group">
+            <span class="badge">Sugerido por IA</span>
+            <span class="badge badge-muted">Simulación, sin datos reales</span>
+          </div>
+          <h2>Asistente que explica</h2>
+          <p id="texto-asistente">
+            <strong>Lectura fácil:</strong> Tu ruta recomendada tiene ascensor funcionando en origen y destino. No necesitas subir escaleras.
+          </p>
+          <div id="texto-original-aviso" class="collapsible" hidden>
+            <p><em>Aviso técnico original:</em> «Unidad electromecánica E-04 operativa al 100%. Acceso nivelado en acceso B; evitar acceso C por obras de mantenimiento preventivo».</p>
+          </div>
+
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="porque-asistente">
+            ¿Por qué?
+          </button>
+          <div id="porque-asistente" class="collapsible" hidden>
+            <p>Resumimos los partes técnicos de mantenimiento en lenguaje claro para facilitar tu planificación.</p>
+          </div>
+
+          <div class="button-group">
+            <button type="button" class="btn-secondary btn-sm" aria-expanded="false" aria-controls="texto-original-aviso">Ver texto original</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-no-sirve">No me sirve</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-deshacer-asistente" hidden>Deshacer</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-escuchar-asistente">Escuchar</button>
+          </div>
+          <p id="feedback-asistente" class="status-note" aria-live="polite"></p>
+        </div>
+
+        <div class="primary-action-wrap">
+          <button type="submit" class="btn-primary">Continuar al paso 2</button>
+        </div>
+        <p id="resultado-paso1" class="status-note" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ciudad en Movimiento · Prototipo educativo accesible · Datos ficticios de simulación.</p>
+    </div>
+  </footer>
+</body>
+</html>
