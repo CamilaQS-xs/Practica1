@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciudad en Movimiento | Alternativas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Ciudad en Movimiento</div>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">En ruta</a></li>
+          <li><a href="accesible.html">Accesible</a></li>
+          <li><a href="alternativas.html" aria-current="page">Alternativas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="card privacy-bar" aria-labelledby="privacidad-titulo">
+      <h1 id="privacidad-titulo">Rutas alternativas y privacidad</h1>
+      <div class="privacy-controls">
+        <p>Estado: <strong id="estado-ubicacion">Ubicación: apagada</strong></p>
+        <div class="button-group">
+          <button type="button" id="btn-ubicacion" class="btn-secondary">Compartir solo ahora</button>
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="info-quien-ve">
+            ¿Quién la ve?
+          </button>
+        </div>
+      </div>
+      <div id="info-quien-ve" class="collapsible" hidden>
+        <p>Tu ubicación se usa únicamente en este dispositivo para calcular el tramo inicial y no se guarda ni se comparte con terceros.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="criterios-titulo">
+      <h2 id="criterios-titulo">Criterios editables de viaje</h2>
+      <div class="form-row">
+        <div class="field-group">
+          <label for="criterio-precio">Prioridad de precio</label>
+          <select id="criterio-precio">
+            <option value="bajo">Más económico</option>
+            <option value="equilibrado" selected>Equilibrado</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="criterio-esfuerzo">Esfuerzo físico (caminata)</label>
+          <select id="criterio-esfuerzo">
+            <option value="minimo">Mínimo (menos de 200 m)</option>
+            <option value="moderado" selected>Moderado (hasta 500 m)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="criterio-seguridad">Nivel de iluminación y seguridad</label>
+          <select id="criterio-seguridad">
+            <option value="alta" selected>Solo calles muy iluminadas</option>
+            <option value="normal">Estándar</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="comparativa-titulo">
+      <h2 id="comparativa-titulo">Comparativa de rutas disponibles</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Elegir</th>
+              <th scope="col">Ruta</th>
+              <th scope="col">Costo total</th>
+              <th scope="col">Esfuerzo</th>
+              <th scope="col">Tiempo</th>
+              <th scope="col">Seguridad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="radio" name="ruta-elegida" id="opt-ruta-a" value="Ruta A: Metro Directo" checked></td>
+              <td><label for="opt-ruta-a">Ruta A: Metro Directo</label></td>
+              <td>$1.50</td>
+              <td>Bajo (150 m)</td>
+              <td>28 min</td>
+              <td>Alta · Avenidas iluminadas</td>
+            </tr>
+            <tr>
+              <td><input type="radio" name="ruta-elegida" id="opt-ruta-b" value="Ruta B: Bus Económico"></td>
+              <td><label for="opt-ruta-b">Ruta B: Bus Económico</label></td>
+              <td>$0.80</td>
+              <td>Medio (450 m)</td>
+              <td>42 min</td>
+              <td>Media · Tramo residencial</td>
+            </tr>
+            <tr>
+              <td><input type="radio" name="ruta-elegida" id="opt-ruta-c" value="Ruta C: Bus + Bici Pública"></td>
+              <td><label for="opt-ruta-c">Ruta C: Bus + Bici Pública</label></td>
+              <td>$1.10</td>
+              <td>Alto (1.2 km)</td>
+              <td>25 min</td>
+              <td>Alta · Ciclovía vigilada</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ai-box-section" id="caja-sugerencia-alt">
+        <div class="ai-badge-group">
+          <span class="badge">Sugerido por IA</span>
+          <span class="badge badge-muted">Simulación, sin datos reales</span>
+        </div>
+        <h3 id="titulo-sugerencia-alt">¿Por qué te sugerimos esta?</h3>
+        <p id="texto-sugerencia-alt">
+          Recomendamos <strong>Ruta A: Metro Directo</strong> porque cumple con tu preferencia de calles muy iluminadas y esfuerzo moderado.
+        </p>
+
+        <button type="button" class="btn-link" aria-expanded="false" aria-controls="detalle-ia-alt">
+          ¿Por qué?
+        </button>
+        <div id="detalle-ia-alt" class="collapsible" hidden>
+          <p>El cálculo cruza horarios nocturnos de luminarias municipales con la distancia peatonal entre paradas.</p>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="btn-secondary btn-sm" id="btn-aceptar-alt-ia">Aceptar sugerencia</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-descartar-alt-ia">Descartar</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-deshacer-alt-ia" hidden>Deshacer</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-editar-criterios">Editar criterios</button>
+        </div>
+        <p id="feedback-alt-ia" class="status-note" aria-live="polite"></p>
+      </div>
+
+      <div class="notice-box">
+        <p><strong>Detalle de seguridad:</strong> Si eliges la <em>Ruta B</em>, considera que entre Calle Olmo y Plaza Vieja hay un tramo de 120 m con poca luz después de las 19:00 h.</p>
+      </div>
+
+      <div class="primary-action-wrap">
+        <button type="button" id="btn-confirmar-comparativa" class="btn-primary">Comparar y elegir ruta</button>
+      </div>
+      <p id="resultado-comparativa" class="status-note" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ciudad en Movimiento · Prototipo educativo accesible · Datos ficticios de simulación.</p>
+    </div>
+  </footer>
+</body>
+</html>
